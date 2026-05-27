@@ -48,9 +48,11 @@ const els = {
   empty: document.querySelector("#empty-state"),
   import: document.querySelector("#file-import"),
   pdf: document.querySelector("#pdf-import"),
-  seed: document.querySelector("#seed-series"),
   reset: document.querySelector("#reset-data"),
   year: document.querySelector("#data-year"),
+  tableWrap: document.querySelector(".table-wrap"),
+  topScroll: document.querySelector("#top-scroll"),
+  topScrollInner: document.querySelector("#top-scroll-inner"),
 };
 
 if (bundledJcrData.length) {
@@ -237,6 +239,7 @@ function renderStats(results) {
       `;
     })
     .join("");
+  syncTopScrollWidth();
 }
 
 function renderCategoryOptions() {
@@ -570,30 +573,9 @@ async function lookupDoi(doi) {
   return data.message || {};
 }
 
-async function seedCommonSeries() {
-  const queries = [
-    "Nature",
-    "Cell",
-    "The Lancet",
-    "Advanced",
-    "IEEE Transactions",
-    "ACS",
-    "Wiley",
-    "Elsevier",
-    "Springer",
-  ];
-
-  els.seed.disabled = true;
-  setStatus("正在从 OpenAlex 批量补充常见系列期刊候选……");
-  let total = 0;
-
-  for (const query of queries) {
-    total += await searchOpenAlex({ query, silent: true, limit: 18 });
-  }
-
-  els.seed.disabled = false;
-  setStatus(`已补充常见系列期刊候选 ${total} 条；IF/JCR 仍需导入授权 JCR 表匹配。`, total ? "ok" : "warn");
-  render();
+function syncTopScrollWidth() {
+  if (!els.tableWrap || !els.topScrollInner) return;
+  els.topScrollInner.style.width = `${els.tableWrap.scrollWidth}px`;
 }
 
 els.search.addEventListener("input", () => {
@@ -628,7 +610,6 @@ document.addEventListener("click", (event) => {
 });
 els.search.addEventListener("focus", renderSuggestions);
 els.onlineSearch.addEventListener("click", searchOpenAlex);
-els.seed.addEventListener("click", seedCommonSeries);
 els.quartile.addEventListener("change", render);
 els.category.addEventListener("change", render);
 els.casCategory.addEventListener("change", render);
@@ -655,5 +636,19 @@ els.reset.addEventListener("click", () => {
   setStatus(bundledJcrData.length ? `已恢复 GitHub 2024 JCR + 2025 中科院分区数据：${bundledJcrData.length} 条记录。` : "已恢复示例数据。输入时会优先联想本地数据，点击“联网查”可补充开放元数据。", bundledJcrData.length ? "ok" : "");
   render();
 });
+
+if (els.tableWrap && els.topScroll) {
+  els.topScroll.addEventListener("scroll", () => {
+    if (els.tableWrap.scrollLeft !== els.topScroll.scrollLeft) {
+      els.tableWrap.scrollLeft = els.topScroll.scrollLeft;
+    }
+  });
+  els.tableWrap.addEventListener("scroll", () => {
+    if (els.topScroll.scrollLeft !== els.tableWrap.scrollLeft) {
+      els.topScroll.scrollLeft = els.tableWrap.scrollLeft;
+    }
+  });
+  window.addEventListener("resize", syncTopScrollWidth);
+}
 
 render();

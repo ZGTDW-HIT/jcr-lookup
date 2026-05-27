@@ -8,6 +8,7 @@
   --line: #dbe2dc;
   --accent: #136f63;
   --accent-dark: #0e5048;
+  --accent-soft: #dcefeb;
   --gold: #b8841e;
   --red: #b84036;
   --shadow: 0 18px 50px rgba(26, 39, 35, 0.1);
@@ -21,7 +22,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    linear-gradient(180deg, rgba(19, 111, 99, 0.08), transparent 360px),
+    radial-gradient(circle at 18% 0%, rgba(184, 132, 30, 0.12), transparent 260px),
+    linear-gradient(180deg, rgba(19, 111, 99, 0.1), transparent 380px),
     var(--bg);
   color: var(--ink);
   font-family:
@@ -53,6 +55,9 @@ select {
 .search-panel {
   padding: 28px;
   border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 249, 0.96)),
+    var(--surface);
 }
 
 .brand-row,
@@ -81,9 +86,21 @@ select {
 
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 4rem);
+  max-width: 880px;
+  font-family:
+    "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  font-size: clamp(2.2rem, 4.5vw, 4.55rem);
+  font-weight: 800;
   line-height: 1.05;
   letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.author-line {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 800;
 }
 
 .year-pill,
@@ -126,6 +143,14 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fbfcfb;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.search-input-row:focus-within {
+  border-color: rgba(19, 111, 99, 0.42);
+  box-shadow:
+    0 0 0 4px rgba(19, 111, 99, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .suggestions-panel {
@@ -235,6 +260,7 @@ select {
   margin: 18px 0;
   padding: 14px 18px;
   border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(26, 39, 35, 0.07);
 }
 
 .toolbar div:first-child {
@@ -298,11 +324,6 @@ button,
 }
 
 #online-search:disabled {
-  cursor: progress;
-  opacity: 0.72;
-}
-
-#seed-series:disabled {
   cursor: progress;
   opacity: 0.72;
 }
@@ -408,6 +429,35 @@ button,
   overflow: hidden;
 }
 
+.top-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 18px;
+  border-bottom: 1px solid var(--line);
+  background: #f7faf8;
+}
+
+#top-scroll-inner {
+  height: 1px;
+}
+
+.top-scroll::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar {
+  height: 12px;
+}
+
+.top-scroll::-webkit-scrollbar-track,
+.table-wrap::-webkit-scrollbar-track {
+  background: #edf3f0;
+}
+
+.top-scroll::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb {
+  border: 3px solid #edf3f0;
+  border-radius: 999px;
+  background: #9bb8b1;
+}
+
 .table-wrap {
   overflow-x: auto;
 }
@@ -427,15 +477,37 @@ td {
 }
 
 th {
-  background: #f2f5f2;
-  color: var(--muted);
-  font-size: 0.82rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, #edf6f3, #e4eee9);
+  color: var(--accent-dark);
+  font-size: 0.8rem;
+  font-weight: 900;
   letter-spacing: 0;
-  text-transform: uppercase;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+th:first-child {
+  border-top-left-radius: 8px;
+}
+
+th:last-child {
+  border-top-right-radius: 8px;
 }
 
 tbody tr:hover {
-  background: #fbfcfb;
+  background: #f6fbf9;
+}
+
+tbody tr:nth-child(even) {
+  background: #fcfdfc;
+}
+
+tbody tr:nth-child(even):hover {
+  background: #f6fbf9;
 }
 
 .journal-cell {
@@ -457,7 +529,7 @@ tbody tr:hover {
 }
 
 .quartile.q1 {
-  background: #dff1ec;
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 

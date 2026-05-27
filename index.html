@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>期刊影响因子与 JCR 分区查询</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -13,6 +19,7 @@
           <div>
             <p class="eyebrow">Journal Citation Reports Lookup</p>
             <h1 id="app-title">期刊影响因子与 JCR 分区查询</h1>
+            <p class="author-line">作者：王圣文 · 哈尔滨工业大学 · 1105424166@qq.com</p>
           </div>
           <div class="year-pill" id="data-year">本地 + 联网</div>
         </div>
@@ -92,12 +99,6 @@
             上传 PDF
           </label>
           <input id="pdf-import" type="file" accept="application/pdf,.pdf" />
-          <button id="seed-series" type="button">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M12 3v18M3 12h18M5 5l14 14M19 5 5 19" />
-            </svg>
-            补常见子刊
-          </button>
           <button id="reset-data" type="button">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" />
@@ -136,6 +137,9 @@
         </aside>
 
         <section class="results-panel" aria-label="查询结果">
+          <div class="top-scroll" id="top-scroll" aria-hidden="true">
+            <div id="top-scroll-inner"></div>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
