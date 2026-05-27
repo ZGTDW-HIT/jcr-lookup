@@ -20,6 +20,7 @@
 
 body {
   margin: 0;
+  overflow-x: hidden;
   min-height: 100vh;
   background:
     radial-gradient(circle at 18% 0%, rgba(184, 132, 30, 0.12), transparent 260px),
@@ -72,7 +73,8 @@ select {
 
 .brand-row {
   position: relative;
-  display: block;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
@@ -86,17 +88,16 @@ select {
 }
 
 h1 {
-  margin: 0 auto;
-  width: 100%;
+  margin: 0;
   max-width: none;
-  text-align: center;
-  white-space: nowrap;
   font-family:
     "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-  font-size: clamp(2rem, 4vw, 4.2rem);
+  font-size: clamp(2rem, 4.2vw, 4.15rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: 0;
+  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .author-line {
@@ -118,16 +119,13 @@ h1 {
 }
 
 .year-pill {
+  position: absolute;
+  top: 0;
+  right: 0;
   flex: 0 0 auto;
   padding: 0 14px;
   background: #e8f3f0;
   color: var(--accent-dark);
-}
-
-.year-pill {
-  position: absolute;
-  right: 0;
-  top: 0;
 }
 
 .search-box {
@@ -621,6 +619,15 @@ tbody tr:nth-child(even):hover {
     flex-direction: column;
   }
 
+  .brand-row {
+    align-items: center;
+    text-align: center;
+  }
+
+  .year-pill {
+    position: static;
+  }
+
   .toolbar {
     align-items: stretch;
   }
@@ -635,13 +642,35 @@ tbody tr:nth-child(even):hover {
     width: 100%;
   }
 
- h1 {
-  font-size: clamp(1.45rem, 7vw, 2.25rem);
-  white-space: nowrap;
- }
+  h1 {
+    max-width: 100%;
+    font-size: clamp(1.5rem, 7vw, 2.25rem);
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 520px) {
+  .app-shell,
+  .search-panel,
+  .toolbar,
+  .stats-panel,
+  .results-panel {
+    max-width: 100%;
+  }
+
+  .app-shell {
+    width: calc(100% - 16px);
+  }
+
+  h1 {
+    font-size: clamp(1.12rem, 6.1vw, 1.55rem);
+  }
+
+  .author-line {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
   .toolbar-actions {
     grid-template-columns: 1fr;
   }
