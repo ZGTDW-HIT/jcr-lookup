@@ -71,8 +71,9 @@ select {
 }
 
 .brand-row {
-  align-items: flex-start;
-  justify-content: space-between;
+  position: relative;
+  display: block;
+  text-align: center;
 }
 
 .eyebrow {
@@ -85,15 +86,17 @@ select {
 }
 
 h1 {
-  margin: 0;
-  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  text-align: center;
+  white-space: nowrap;
   font-family:
     "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-  font-size: clamp(2.2rem, 4.5vw, 4.55rem);
+  font-size: clamp(2rem, 4vw, 4.2rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: 0;
-  text-wrap: balance;
 }
 
 .author-line {
@@ -119,6 +122,12 @@ h1 {
   padding: 0 14px;
   background: #e8f3f0;
   color: var(--accent-dark);
+}
+
+.year-pill {
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 
 .search-box {
@@ -626,9 +635,10 @@ tbody tr:nth-child(even):hover {
     width: 100%;
   }
 
-  h1 {
-    font-size: 2.25rem;
-  }
+ h1 {
+  font-size: clamp(1.45rem, 7vw, 2.25rem);
+  white-space: nowrap;
+ }
 }
 
 @media (max-width: 520px) {
