@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>期刊影响因子与 JCR 分区查询</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="search-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Journal Citation Reports Lookup</p>
+            <h1 id="app-title">期刊影响因子与 JCR 分区查询</h1>
+          </div>
+          <div class="year-pill" id="data-year">本地 + 联网</div>
+        </div>
+
+        <div class="search-box">
+          <label for="journal-search">输入期刊名、ISSN、学科或出版社</label>
+          <div class="search-input-row">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+            </svg>
+            <input
+              id="journal-search"
+              type="search"
+              placeholder="例如：Nature、IEEE Access、2041-1723、Robotics"
+              autocomplete="off"
+            />
+            <div class="suggestions-panel" id="journal-suggestions" hidden></div>
+            <button id="online-search" type="button">联网查</button>
+          </div>
+          <p class="status-line" id="lookup-status">输入时会优先联想本地数据，点击“联网查”可从 OpenAlex 补充期刊元数据。</p>
+        </div>
+
+        <div class="filters" aria-label="筛选条件">
+          <label>
+            JCR 分区
+            <select id="quartile-filter">
+              <option value="all">全部分区</option>
+              <option value="Q1">Q1</option>
+              <option value="Q2">Q2</option>
+              <option value="Q3">Q3</option>
+              <option value="Q4">Q4</option>
+              <option value="unknown">未匹配</option>
+            </select>
+          </label>
+          <label>
+            JCR 学科
+            <select id="category-filter">
+              <option value="all">全部学科</option>
+            </select>
+          </label>
+          <label>
+            中科院大类
+            <select id="cas-category-filter">
+              <option value="all">全部大类</option>
+            </select>
+          </label>
+          <label>
+            排序
+            <select id="sort-select">
+              <option value="relevance">相关度</option>
+              <option value="impact-desc">影响因子从高到低</option>
+              <option value="impact-asc">影响因子从低到高</option>
+              <option value="title">期刊名 A-Z</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="数据工具">
+        <div>
+          <strong id="result-count">0 条结果</strong>
+          <span>可导入 JCR CSV/JSON，也可上传 PDF 自动识别论文期刊。</span>
+        </div>
+        <div class="toolbar-actions">
+          <label class="import-button" for="file-import">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v12m0-12 4 4m-4-4-4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            导入 JCR 表
+          </label>
+          <input id="file-import" type="file" accept=".csv,.json,application/json,text/csv" />
+          <label class="pdf-button" for="pdf-import">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 15h6M9 18h4" />
+            </svg>
+            上传 PDF
+          </label>
+          <input id="pdf-import" type="file" accept="application/pdf,.pdf" />
+          <button id="seed-series" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v18M3 12h18M5 5l14 14M19 5 5 19" />
+            </svg>
+            补常见子刊
+          </button>
+          <button id="reset-data" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" />
+            </svg>
+            恢复示例
+          </button>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <aside class="stats-panel" aria-label="数据概览">
+          <div class="metric">
+            <span>期刊总数</span>
+            <strong id="metric-total">0</strong>
+          </div>
+          <div class="metric">
+            <span>平均影响因子</span>
+            <strong id="metric-average">0.00</strong>
+          </div>
+          <div class="metric">
+            <span>Q1 占比</span>
+            <strong id="metric-q1">0%</strong>
+          </div>
+          <div class="metric">
+            <span>中科院已匹配</span>
+            <strong id="metric-cas">0%</strong>
+          </div>
+          <div class="quartile-bars" id="quartile-bars"></div>
+          <div class="data-note">
+            <strong>数据说明</strong>
+            <p>
+              本地库已合并 GitHub 公开整理的 2024 JCR 完整版和 2025 中科院分区表；联网查询使用
+              OpenAlex 和 Crossref 补充期刊元数据。正式投稿或考核仍建议以 JCR/中科院官方平台为准。
+            </p>
+          </div>
+        </aside>
+
+        <section class="results-panel" aria-label="查询结果">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>期刊</th>
+                  <th>ISSN</th>
+                  <th>影响因子</th>
+                  <th>JCR 分区</th>
+                  <th>中科院</th>
+                  <th>JCR 学科</th>
+                  <th>出版社</th>
+                  <th>来源</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="empty-state" hidden>
+            <strong>没有找到匹配期刊</strong>
+            <span>换一个关键词，点击联网查，或导入包含该期刊的 JCR 数据表。</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="row-template">
+      <tr>
+        <td>
+          <div class="journal-cell">
+            <strong data-field="title"></strong>
+            <span data-field="abbr"></span>
+          </div>
+        </td>
+        <td data-field="issn"></td>
+        <td><strong data-field="impactFactor"></strong></td>
+        <td><span class="quartile" data-field="quartile"></span></td>
+        <td data-field="cas"></td>
+        <td data-field="category"></td>
+        <td data-field="publisher"></td>
+        <td><span class="source-tag" data-field="source"></span></td>
+      </tr>
+    </template>
+
+    <script src="jcr-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
